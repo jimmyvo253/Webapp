@@ -1,5 +1,7 @@
 // Simple page switch (no router lib)
-const pages = { menu: document.getElementById('page-menu'), add: document.getElementById('page-add') };
+const pages = { menu: document.getElementById('page-menu'), 
+    add: document.getElementById('page-add') };
+
 function show(page){
 Object.values(pages).forEach(p=>p.classList.add('hidden'));
 pages[page].classList.remove('hidden');

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Add Card • EN–VI Flashcards</title>
+  <style>
+    :root{
+      --bg:#f6f5fb;        /* light center panel */
+      --side:#1f2937;      /* dark sides */
+      --text:#24324a;
+      --muted:#6b7a90;
+      --btn:#3c5687; --btn-hover:#324a76;
+      --border:#e8e8f4; --white:#fff;
+      --radius-pill:9999px; --radius-card:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:var(--side);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+
+    /* Header */
+    header{position:sticky;top:0;background:rgba(255,255,255,.65);border-bottom:1px solid var(--border)}
+    .bar{max-width:550px;margin:0 auto;padding:10px 40px;display:flex;justify-content:space-between;align-items:center}
+    .title{font-weight:600;color:#314875}
+    .pill{border:1px solid #a7b1c7;background:transparent;border-radius:20px;padding:6px 12px;color:#5a6884;cursor:pointer}
+
+    /* Center panel */
+    .wrap{
+      max-width:480px;margin:0 auto;padding:24px;background:var(--bg);
+      border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.08);
+      min-height:calc(100dvh - 70px);
+      display:flex;align-items:center;justify-content:center;
+    }
+
+    /* Card/form */
+    .card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-card);padding:18px;width:100%}
+    .h2{margin:0 0 10px 0}
+    .field{display:grid;gap:6px;margin:10px 0}
+    label{font-size:13px;color:var(--muted)}
+    input,textarea,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);font-size:16px}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{appearance:none;border:none;background:var(--btn);color:#fff;border-radius:var(--radius-pill);padding:12px 18px;font-weight:700;cursor:pointer}
+    .btn:hover{background:var(--btn-hover)}
+    .ghost{background:transparent;color:#314875;border:1px solid #a7b1c7}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="title">Add Card</div>
+      <a class="pill" href="index.html">Back to Menu</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2 class="h2">New Flashcard</h2>
+
+      <div class="field">
+        <label for="direction">Direction</label>
+        <select id="direction">
+          <option value="EN_VI">English → Vietnamese</option>
+          <option value="VI_EN">Vietnamese → English</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label id="labelA" for="a">English</label>
+        <input id="a" type="text" placeholder="hello" />
+      </div>
+
+      <div class="field">
+        <label id="labelB" for="b">Vietnamese</label>
+        <input id="b" type="text" placeholder="xin chào" />
+      </div>
+
+      <div class="field">
+        <label for="notes">Notes (optional)</label>
+        <textarea id="notes" rows="2" placeholder="example sentence…"></textarea>
+      </div>
+
+      <div class="row">
+        <button class="btn" id="save">Save</button>
+        <a class="pill ghost" href="index.html">Cancel</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const KEY = 'envi_cards_v1';
+    const dir = document.getElementById('direction');
+    const labelA = document.getElementById('labelA');
+    const labelB = document.getElementById('labelB');
+    const a = document.getElementById('a');
+    const b = document.getElementById('b');
+    const notes = document.getElementById('notes');
+
+    // Swap labels/placeholders when direction changes
+    dir.addEventListener('change', () => {
+      if (dir.value === 'EN_VI') {
+        labelA.textContent = 'English';  a.placeholder = 'hello';
+        labelB.textContent = 'Vietnamese'; b.placeholder = 'xin chào';
+      } else {
+        labelA.textContent = 'Vietnamese'; a.placeholder = 'xin chào';
+        labelB.textContent = 'English'; b.placeholder = 'hello';
+      }
+    });
+
+    // Save to localStorage and go back to menu
+    document.getElementById('save').addEventListener('click', () => {
+      const front = a.value.trim(), back = b.value.trim();
+      if (!front || !back) { alert('Please fill both fields.'); return; }
+
+      const deck = JSON.parse(localStorage.getItem(KEY) || '[]');
+      deck.push({
+        id: (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)),
+        direction: dir.value, a: front, b: back,
+        notes: notes.value.trim(), createdAt: Date.now()
+      });
+      localStorage.setItem(KEY, JSON.stringify(deck));
+      location.href = 'index.html'; // back to menu
+    });
+  </script>
+</body>
+</html>

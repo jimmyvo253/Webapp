@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EN and VI Flashcards (Simple)</title>
+<style>
+:root{
+--bg:#f6f5fb;
+--text:#24324a;
+--muted:#6b7a90;
+--btn:#3c5687; /* bluish like your mock */
+--btn-hover:#324a76;
+--white:#ffffff;
+--radius-pill:9999px;
+--radius-card:16px;
+--border:#e8e8f4;
+--side:#1f2937;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--side);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+
+
+/* Header */
+header{position:sticky;top:0;background:rgba(255,255,255,.65);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);}
+.bar{max-width:550px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 40px}
+.title{font-size:16px;font-weight:600;color:#314875}
+.pill{border:1px solid #a7b1c7;background:transparent;border-radius:20px;padding:6px 12px;color:#5a6884;cursor:pointer}
+
+
+/* Container */
+.wrap{max-width:480px;margin:0 auto;padding:24px;background:var(--bg);border-radius:16px;box-shadow: 0 8px 24px rgba(0,0,0,.08);min-height: calc(100dvh - 70px);display:flex;align-items: center; justify-content: center;}
+
+
+/* Centered menu */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 200px;
+  align-items: center;
+}
+.btn {
+  appearance: none;
+  border: none;
+  background: var(--btn);
+  color: #fff;
+  border-radius: var(--radius-pill);
+  padding: 14px 32px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: .2px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0,0,0,.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+}
+.btn:hover{background:var(--btn-hover)}
+
+
+/* Card/form */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-card);padding:18px;box-shadow:0 6px 16px rgba(0,0,0,.05)}
+.h2{margin:0 0 10px 0;font-size:20px}
+.field{display:grid;gap:6px;margin:10px 0}
+label{font-size:13px;color:var(--muted)}
+input,textarea,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.subtle{font-size:13px;color:var(--muted)}
+
+
+/* Hide/Show pages */
+.hidden{display:none}
+
+
+/* Small toast */
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2b4a7a;color:#fff;padding:8px 12px;border-radius:10px;opacity:0;transition:.2s}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<!-- Top bar like your screenshot -->
+<header>
+<div class="bar">
+<div class="title">jimmyvo - v.1</div>
+<button class="pill" id="logout">Logout</button>
+</div>
+</header>
+
+
+<main class="wrap">
+  <!-- MENU PAGE (simple 3 big rounded buttons) -->
+  <section id="page-menu" class="center">
+    <div class="menu">
+      <button class="btn" id="studyBtn">Study Cards</button>
+      <button class="btn" id="toAdd">Add Card</button>
+      <button class="btn" id="searchBtn">Search Card</button>
+    </div>
+  </section>
+
+  <!-- ADD CARD PAGE -->
+  <section id="page-add" class="card hidden">
+    <h2 class="h2">Add Card</h2>
+    <div class="field">
+      <label for="direction">Direction</label>
+      <select id="direction">
+        <option value="EN_VI">EN → VI</option>
+        <option value="VI_EN">VI → EN</option>
+      </select>
+    </div>
+    <div class="field">
+      <label id="labelA" for="a">English</label>
+      <input id="a" type="text" placeholder="hello" />
+    </div>
+    <div class="field">
+      <label id="labelB" for="b">Vietnamese</label>
+      <input id="b" type="text" placeholder="xin chào" />
+    </div>
+    <div class="field">
+      <label for="notes">Notes</label>
+      <textarea id="notes" rows="2"></textarea>
+    </div>
+    <div class="row">
+      <button class="btn" id="save">Save</button>
+      <button class="pill" id="backMenu">Back</button>
+    </div>
+  </section>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</main>
+</body>
+</html>
+
